@@ -1,0 +1,108 @@
+CREATE DATBASE IF NOT EXISTS  claseDB;
+
+USE claseDB;
+
+
+
+CREATE TABLE IF NOT EXISTS profesores(
+    dniProfesor       VARCHAR (9) PRIMARY KEY
+    nombreProfesor      VARCHAR (50),
+    apellido1Profesor VARCHAR (50),
+    apellido2Profesor VARCHAR (50),
+    direccionProfesor VARCHAR (50),
+    titulo            VARCHAR(50),
+    gana              DOUBLE NOT NULL,
+
+    UNIQUE (nombreProfesor ,apellido1Profesor ,apellido2Profesor)
+);
+
+CREATE TABLE IF NOT EXISTS cursos(
+    codCurso INTEGER PRIMARY KEY,
+    nombreCurso VARCHAR (50) UNIQUE,
+    maximoAlumnos INTEGER,
+    fechaInicio DATE,
+    fechaFin DATE,
+    numHoras DECIMAL(5,1) NOT NULL,
+    dniProfesor VARCHAR (9),
+    dniProfesor FOREIGN KEY (dniProfesor) REFERENCES profesores(dniProfesor)
+    Check (fechaInicio < fechaFin)
+);
+
+CREATE TABLE IF NOT EXISTS alumnos(
+    dniAlumno VARCHAR (9) PRIMARY KEY,
+    nombreAlumno VARCHAR(100),
+    apellido1Alumno VARCHAR (100) 
+    apellidos2Alumno VARCHAR (100),
+    direccionAlumno VARCHAR (100),
+    sexoAlumno CHAR(1) CHECK (sexoAlumno IN ('H', 'M') ),
+    fechaNacimiento DATE,
+    codCursocurso INTEGER NOT NULL,
+    codCurso FOREIGN KEY (codCurso) REFERENCES cursos(codCurso) 
+);
+
+INSERT INTO profesores
+    VALUES('32432455', 'Juan', 'Arch', 'Lopez', 'Puerta Negra,4', 'Ing. Informática', '7500'),
+    VALUES('43215643', 'Maria', 'Oliva', 'Rubio', 'Juan Alfonso 32', 'Lda. Fil Inglesa', 5400), 
+
+INSERT INTO cursos 
+    VALUES(1, 'Inglés Básico', 15, 01-NOV-00, 22-DIC-00, 120, 43215643)
+    VALUES(2, 'Administración Linux', , 01-SEPT-00, ,80 ,32432455)
+
+INSERT INTO alumnos
+    VALUES(123523, 'Lucas', 'Manilva', 'Lopez', 'Alhamar 3', 'H', 01-NOV-1979, 1)
+    VALUES(2567567, 'Antonia', 'López', 'Alcantara', 'Maniquí 21', 'M', 2)
+    VALUES(3123689, 'Manuel', 'Alcantara', 'Pedrós', 'Julian 2', , ,2 )
+    VALUES(4896765, 'José', 'Pérez', 'Caballar', 'Jarcha 5', 'V', '3-FEB-1977', 1)
+
+INSERT INTO alumnos (dniAlumno, nombreAlumno, apellido1Alumno, apellidos2Alumno, direccionAlumno, sexoAlumno, fechaNacimiento)
+    VALUES(123523, 'Sergio', 'Navas', 'Retal', , 'P', , ,)
+
+4
+ALTER TABLE profesores
+    ADD edadProfesores INTEGER;
+
+5
+ALTER TABLE profesores
+ADD CHECK (18<edadProfesores<65);
+
+ALTER TABLE cursos  
+ADD CHECK (maximoAlumnos<10); 
+
+ALTER TABLE cursos
+ADD CHECK (numHoras>100);
+
+6
+ALTER TABLE alumnos
+DROP CHECK sexoAlumno;
+
+7
+-
+8
+ALTER TABLE 
+MODIFY gana DOUBLE;
+
+9
+ALTER TABLE cursos
+MODIFY fechaInicio NOT NULL;
+
+10
+ALTER TABLE profesores
+DROP PRIMARY KEY
+
+ALTER TABLE profesores
+ADD PRIMARY KEY (nombreProfesor, apellido1Profesor, apellido2Profesor);
+
+11
+INSERT INTO profesores (tabla alumnos datos)
+    VALUES(32432455, 'Juan', 'Arch', 'Lopez', 'Puerta Negra, 4', 'Ing Informatica')
+
+INSERT INTO alumnos
+    VALUES (789678,'Maria', 'Jaen', 'Sevilla', 'Martos 5', 'M', 10-MAR-1977, 3);
+
+12
+INSERT INTO alumnos (fechaNacimiento)
+    VALUES (23-DIC-1976);
+
+13
+INSERT INTO alumnos (codCurso)
+    VALUES (3);

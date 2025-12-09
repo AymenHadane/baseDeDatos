@@ -1,0 +1,28 @@
+CREATE DATABASE [IF NOT EXISTS] nombreDB;
+
+USE nombreDB;
+
+CREATE TABLE [IF NOT EXISTS] nombreTabla(
+    nombreColumna1 tipoDatoC1 restricciónC1,
+    nombreColumna2 tipoDatoC2 restricciónC2,
+                ..........
+    nombreColumnaN tipoDatoCN restricciónCN[,
+
+    restriccionesTabla]
+);
+
+DROP TABLE nombreTabla; | DROP DATABASE nombreDB;
+ALTER TABLE nombreTabla 
+    ADD COLUMN nombreColumna [tipoDato restricciones];
+    DROP COLUMN nombreColumna;
+    MODIFY COLUMN nombreColumna [newTipoDato newRestricciones];
+
+INSERT INTO nombreTabla [(nombreColumna1, nombreColumna2,..,nombreColumnaN)]
+    Values (valorC1, valorC2, ..., ValorCN);
+
+SELECT * FROM nombreTabla;
+
+
+
+
+
